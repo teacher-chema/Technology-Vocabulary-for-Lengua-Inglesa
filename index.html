@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Vocabulary App - Premium Arcade Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            
+            /* Premium Palette */
+            --accent-purple: #8b5cf6;
+            --accent-purple-light: #f3e8ff;
+            --accent-emerald: #10b981;
+            --accent-emerald-light: #d1fae5;
+            --accent-orange: #f97316;
+            --accent-orange-light: #ffedd5;
+            --accent-blue: #3b82f6;
+            --accent-blue-light: #dbeafe;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 950px;
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.08);
+            padding: 40px;
+            min-height: 660px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            border: 1px solid #e2e8f0;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-title {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 38px;
+            color: var(--accent-purple);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .welcome-subtitle {
+            font-size: 17px;
+            color: var(--text-light);
+            max-width: 650px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .registration-box {
+            width: 100%;
+            max-width: 480px;
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-control:focus {
+            border-color: var(--accent-purple);
+        }
+
+        .avatar-label {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .avatar-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .avatar-option {
+            border: 3px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            background-color: white;
+            transition: all 0.2s ease;
+        }
+
+        .avatar-option i {
+            font-size: 28px;
+        }
+
+        .avatar-option:hover {
+            transform: scale(1.05);
+            border-color: #cbd5e1;
+        }
+
+        .avatar-option.selected {
+            border-color: var(--accent-purple);
+            background-color: var(--accent-purple-light);
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.15);
+        }
+
+        .user-hud-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .btn-start {
+            font-family: 'Comfortaa', sans-serif;
+            background-color: var(--accent-purple);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            background-color: #7c3aed;
+        }
+        
+        .app-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-grow: 1;
+            justify-content: flex-end;
+            max-width: 350px;
+        }
+
+        .progress-bar-bg {
+            flex-grow: 1;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--accent-emerald);
+            width: 7%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: start;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .word-info {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .word-badge-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .word-badge {
+            background-color: var(--accent-purple-light);
+            color: var(--accent-purple);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .phonetic-spelling {
+            font-family: sans-serif;
+            font-size: 16px;
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .word-title {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 38px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .word-definition {
+            font-size: 17px;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .example-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--accent-purple);
+            padding: 15px 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 20px;
+        }
+
+        .example-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent-purple);
+            margin-bottom: 5px;
+        }
+
+        .example-text {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-style: italic;
+        }
+
+        .notes-section {
+            background-color: #fdfdfd;
+            border: 1px dashed #cbd5e1;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .notes-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            height: 60px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+        }
+
+        .accent-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .accent-btn {
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .accent-btn.active {
+            background-color: var(--accent-blue-light);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .visual-area {
+            width: 100%;
+            height: 320px;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--accent-purple-light);
+            border: 1px solid rgba(0,0,0,0.06);
+            margin-top: 10px;
+        }
+
+        .visual-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .quiz-card {
+            background-color: #f8fafc;
+            width: 100%;
+            max-width: 650px;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .quiz-type-badge {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn-quiz-action {
+            background-color: var(--accent-purple);
+            color: white;
+            border: none;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            font-size: 26px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 15px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-quiz-action.recording {
+            background-color: #ef4444;
+            animation: pulseRecord 1.2s infinite;
+        }
+
+        @keyframes pulseRecord {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        .quiz-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .quiz-option-btn {
+            font-family: 'Comfortaa', sans-serif;
+            background-color: white;
+            border: 2px solid #e2e8f0;
+            padding: 16px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-option-btn.correct, .input-feedback.correct {
+            background-color: var(--accent-emerald-light);
+            border-color: var(--accent-emerald);
+            color: #065f46;
+        }
+
+        .quiz-option-btn.incorrect, .input-feedback.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        .quiz-input-text {
+            width: 100%;
+            max-width: 400px;
+            padding: 14px 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+        }
+
+        .btn-submit-answer {
+            font-family: 'Comfortaa', sans-serif;
+            background-color: var(--text-dark);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .input-feedback {
+            width: 100%;
+            max-width: 650px;
+            padding: 20px;
+            border-radius: 14px;
+            font-size: 15px;
+            margin-top: 15px;
+            text-align: left;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-title-text {
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-explanation {
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .btn-translate {
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 1px solid currentColor;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-translate:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-controls {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 25px;
+            margin-top: 10px;
+        }
+
+        .btn-nav {
+            font-family: 'Comfortaa', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-next {
+            background-color: var(--accent-purple);
+            color: white;
+        }
+
+        .btn-skip {
+            background-color: var(--accent-orange-light);
+            color: var(--accent-orange);
+            border: 1px solid var(--accent-orange);
+        }
+
+        .btn-skip:hover {
+            background-color: var(--accent-orange);
+            color: white;
+        }
+
+        .btn-home-back {
+            background-color: #e2e8f0;
+            color: var(--text-dark);
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: none;
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-home-back:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-reset-home {
+            background-color: var(--text-dark);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 17px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            margin-left: 10px;
+        }
+
+        .btn-reset-home:hover {
+            background-color: #0f172a;
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .general-report-box {
+            background-color: #f8fafc;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 25px;
+            max-width: 750px;
+            margin: 20px auto;
+            text-align: left;
+        }
+
+        .percentage-badge {
+            display: inline-block;
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 34px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 14px;
+            margin: 10px 0 15px;
+        }
+
+        .attempts-counter {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-purple);
+            margin-top: 10px;
+        }
+
+        .vocab-summary-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            max-width: 800px;
+            margin: 20px auto;
+            text-align: left;
+        }
+
+        .summary-item {
+            background-color: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .summary-item i {
+            color: var(--accent-emerald);
+        }
+
+        .btn-reset {
+            background-color: var(--accent-purple);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 17px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <div id="screen-welcome" class="screen active">
+            <h1 class="welcome-title">Digital Vocab Studio</h1>
+            <p class="welcome-subtitle">Set up your student profile, choose your custom avatar character, and master 14 vital real-world technological parameters.</p>
+            
+            <div class="registration-box">
+                <div class="input-group">
+                    <label for="student-name">Student Nickname:</label>
+                    <input type="text" id="student-name" class="input-control" placeholder="Enter your player name..." value="Player 1" onclick="playClickSound()">
+                </div>
+                <div class="input-group">
+                    <label for="student-id">Student ID / Group:</label>
+                    <input type="text" id="student-id" class="input-control" placeholder="Enter ID (e.g. 3-B)..." value="101" onclick="playClickSound()">
+                </div>
+                
+                <span class="avatar-label">Choose Your Avatar Character:</span>
+                <div class="avatar-selector">
+                    <div class="avatar-option selected" onclick="playClickSound(); selectAvatar(this, 'fa-user-ninja')">
+                        <i class="fa-solid fa-user-ninja" style="color: #4f46e5;"></i>
+                    </div>
+                    <div class="avatar-option" onclick="playClickSound(); selectAvatar(this, 'fa-user-astronaut')">
+                        <i class="fa-solid fa-user-astronaut" style="color: #d97706;"></i>
+                    </div>
+                    <div class="avatar-option" onclick="playClickSound(); selectAvatar(this, 'fa-robot')">
+                        <i class="fa-solid fa-robot" style="color: #059669;"></i>
+                    </div>
+                    <div class="avatar-option" onclick="playClickSound(); selectAvatar(this, 'fa-cat')">
+                        <i class="fa-solid fa-cat" style="color: #db2777;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-start" onclick="playClickSound(); startApp()">Enter Studio <i class="fa-solid fa-play" style="margin-left: 8px;"></i></button>
+        </div>
+
+        <div id="screen-study" class="screen">
+            <div class="app-header">
+                <button class="btn-home-back" onclick="playClickSound(); goToWelcome()">
+                    <i class="fa-solid fa-house"></i> Volver al Inicio
+                </button>
+                <div class="user-hud-profile">
+                    <i id="hud-avatar-icon" class="fa-solid fa-user-ninja"></i>
+                    <span id="hud-username">Player 1</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                    </div>
+                    <span id="progress-text" class="progress-text">Word 1 of 14</span>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="word-info">
+                    <div class="word-badge-row">
+                        <span id="word-pos" class="word-badge">Verb</span>
+                        <span id="word-phonetic" class="phonetic-spelling">/ˌʌpˈləʊd/</span>
+                    </div>
+                    
+                    <h2 id="word-title" class="word-title">To upload</h2>
+                    <p id="word-definition" class="word-definition">To send data or files from your device to a larger server.</p>
+                    
+                    <div class="example-box">
+                        <p class="example-label">Example Sentence</p>
+                        <p id="word-example" class="example-text">"Can you please upload your homework to Google Classroom?"</p>
+                    </div>
+
+                    <div class="notes-section">
+                        <label class="notes-label">
+                            <i class="fa-solid fa-pen-clip" style="color: var(--accent-purple);"></i> My Personal Notes (Auto-saves):
+                        </label>
+                        <textarea id="student-notes" class="notes-textarea" placeholder="Type a translation or personal cue here..." oninput="saveCurrentNote()"></textarea>
+                    </div>
+
+                    <div class="accent-selector">
+                        <button class="accent-btn active" onclick="playClickSound(); playMockAudio('US')"><i class="fa-solid fa-volume-high"></i> US Accent</button>
+                        <button class="accent-btn" onclick="playClickSound(); playMockAudio('UK')"><i class="fa-solid fa-volume-high"></i> UK Accent</button>
+                    </div>
+                </div>
+
+                <div id="visual-area-bg" class="visual-area">
+                    <img id="word-image" src="" alt="Real infrastructure photo" onerror="handleImageError()">
+                    <div id="fallback-icon-container" style="display: none;">
+                        <i class="fa-solid fa-image" style="font-size: 50px; color: var(--text-light)"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-controls">
+                <button id="btn-prev" class="btn-nav" onclick="playClickSound(); prevWord()" disabled>
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button id="btn-next" class="btn-nav btn-next" onclick="playClickSound(); nextWord()">
+                    Next <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="screen-quiz" class="screen">
+            <div class="app-header">
+                <div class="user-hud-profile">
+                    <i id="quiz-hud-icon" class="fa-solid fa-user-ninja"></i>
+                    <span id="quiz-hud-name">Player 1</span>
+                </div>
+                <span class="progress-text" id="quiz-progress-text">Quiz: Question 1 of 7</span>
+            </div>
+            
+            <h2 class="welcome-title" style="font-size: 32px; margin-bottom: 5px;">Skills Challenge Quiz</h2>
+            <p class="welcome-subtitle" style="font-size: 16px; margin-bottom: 10px;">Show your technical skills across our 7-step mixed challenge.</p>
+            
+            <div class="quiz-card">
+                <span id="quiz-type" class="quiz-type-badge">Listening Mode</span>
+                <div id="quiz-interactive-workspace" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 15px;"></div>
+            </div>
+
+            <div id="quiz-options" class="quiz-options-grid"></div>
+            
+            <div id="quiz-inline-feedback" class="input-feedback"></div>
+
+            <div class="nav-controls">
+                <button id="btn-quiz-skip" class="btn-nav btn-skip" onclick="playClickSound(); skipQuizQuestion()">
+                    Skip Question <i class="fa-solid fa-forward-fast"></i>
+                </button>
+                <button id="btn-quiz-next" class="btn-nav btn-next" onclick="playClickSound(); nextQuizQuestion()" disabled>
+                    Next Challenge <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="screen-congrats" class="screen">
+            <div class="congrats-card">
+                <div class="welcome-title" style="font-size: 34px;">Review & Results</div>
+                <p id="welcome-user-tag" style="font-size: 16px; color: var(--text-light); margin-bottom: 10px;">Great job, Player 1!</p>
+                
+                <div id="percentage-score-display" class="percentage-badge">0%</div>
+
+                <div id="general-analytics-box" class="general-report-box"></div>
+                <div style="margin-bottom: 20px; text-align: left; max-width: 750px; margin: 0 auto 15px;">
+                    <button class="btn-translate" style="color: var(--accent-purple); border-color: var(--accent-purple);" onclick="playClickSound(); toggleFinalReportTranslation(this)">
+                        <i class="fa-solid fa-language"></i> Traducir Reporte Final a Español
+                    </button>
+                </div>
+                
+                <div class="vocab-summary-list" id="summary-grid"></div>
+
+                <div style="margin-top: 20px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <button id="btn-replay-quiz" class="btn-reset" onclick="playClickSound(); startQuiz()">
+                        <i class="fa-solid fa-rotate-right"></i> Retake Quiz Only
+                    </button>
+                    <button class="btn-reset-home" onclick="playClickSound(); goToWelcome()">
+                        <i class="fa-solid fa-house-user"></i> Volver al Inicio
+                    </button>
+                </div>
+                <div id="attempts-left-label" class="attempts-counter" style="margin-top: 15px;">3 extra quiz attempts remaining</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Web Audio API Synthesizer
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playClickSound() {
+            initAudio(); if(!audioCtx) return;
+            let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        function playCorrectSound() {
+            initAudio(); if(!audioCtx) return;
+            let now = audioCtx.currentTime;
+            let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.1);
+            osc.frequency.setValueAtTime(783.99, now + 0.2);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+            osc.start(); osc.stop(now + 0.4);
+        }
+
+        function playIncorrectSound() {
+            initAudio(); if(!audioCtx) return;
+            let now = audioCtx.currentTime;
+            let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(293.66, now);
+            osc.frequency.linearRampToValueAtTime(146.83, now + 0.3);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+            osc.start(); osc.stop(now + 0.35);
+        }
+
+        const vocabularyData = [
+            { word: "To upload", type: "Verb", phonetic: "/ˌʌpˈləʊd/", definition: "To send data or files from your device to a larger server or internet platform.", example: "\"Can you please upload your homework to Google Classroom?\"", image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-purple-light)" },
+            { word: "To download", type: "Verb", phonetic: "/ˌdaʊnˈləʊd/", definition: "To copy files or software from the internet onto your local machine.", example: "\"I need to download the study guide before the class starts.\"", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-blue-light)" },
+            { word: "Password", type: "Noun", phonetic: "/ˈpɑːswɜːd/", definition: "A secret sequence of characters used to verify access to a secure account.", example: "\"Make sure your password has letters, numbers, and symbols to keep it safe.\"", image: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-orange-light)" },
+            { word: "Attachment", type: "Noun", phonetic: "/əˈtætʃmənt/", definition: "An extra standalone computer file sent along alongside a standard email message.", example: "\"I have added the grammar PDF as an attachment to this email.\"", image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-purple-light)" },
+            { word: "Wireless", type: "Adjective", phonetic: "/ˈwaɪələs/", definition: "Using radio frequency signals instead of conventional cables to transmit data.", example: "\"The school has a fast wireless connection in every classroom.\"", image: "https://images.unsplash.com/photo-1563453392212-326f5e854473?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-emerald-light)" },
+            { word: "To browse", type: "Verb", phonetic: "/braʊz/", definition: "To casually look through pages or search for documents on the World Wide Web.", example: "\"I like to browse different educational websites to find games.\"", image: "https://images.unsplash.com/photo-1489389944381-3471b5b30f04?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-blue-light)" },
+            { word: "Device", type: "Noun", phonetic: "/dɪˈvaɪs/", definition: "A mechanical or electronic object made for a particular utility, like a tablet.", example: "\"Please turn off your electronic device when the lesson begins.\"", image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-blue-light)" },
+            { word: "To log in", type: "Verb", phonetic: "/lɒɡ ɪn/", definition: "To connect or sign into a secure database or website using proper credentials.", example: "\"You need to log in before you can view your digital report card.\"", image: "https://images.unsplash.com/photo-1555421689-491a97ff2040?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-purple-light)" },
+            { word: "Hardware", type: "Noun", phonetic: "/ˈhɑːdweə/", definition: "The tangible physical tools, machinery, and electrical parts of a computing system.", example: "\"The monitor, keyboard, and mouse are essential pieces of hardware.\"", image: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-orange-light)" },
+            { word: "Software", type: "Noun", phonetic: "/ˈsɒftweə/", definition: "The collection of internal digital programs, data, or operating instructions of computers.", example: "\"Antivirus software keeps your laptop protected from online threats.\"", image: "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-blue-light)" },
+            { word: "To update", type: "Verb", phonetic: "/ˌʌpˈdeɪt/", definition: "To renew or upgrade existing software to make it modern and fix errors.", example: "\"Don't forget to update your apps to access the newest features.\"", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-purple-light)" },
+            { word: "To search", type: "Verb", phonetic: "/sɜːtʃ/", definition: "To actively look for information by typing keywords into a modern search engine.", example: "\"Search online to find synonyms for the text you are writing.\"", image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-blue-light)" },
+            { word: "Storage", type: "Noun", phonetic: "/ˈstɔːrɪdʒ/", definition: "The internal space available inside a computer system to permanently preserve files.", example: "\"My phone is running slow because my cloud storage space is full.\"", image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-orange-light)" },
+            { word: "Backup", type: "Noun", phonetic: "/ˈbækʌp/", definition: "An exact secondary copy of data kept safely in case the original is accidentally lost.", example: "\"Always make a backup copy of your final project on a USB drive.\"", image: "https://images.unsplash.com/photo-1591405351990-4726e331f14c?q=80&width=600&auto=format&fit=crop", bgColor: "var(--accent-emerald-light)" }
+        ];
+
+        let currentIndex = 0; let quizQuestions = []; let currentQuizIndex = 0;
+        let quizScore = 0; let currentQuizWord = null; let currentQuizAccent = 'US';
+        let currentQuestionType = 'listening'; let remainingQuizAttempts = 3;
+        let selectedAvatarClass = "fa-user-ninja";
+
+        let lastFeedbackEng = ""; let lastFeedbackEsp = "";
+        let finalReportTitleEng = ""; let finalReportTitleEsp = "";
+        let finalReportDescEng = ""; let finalReportDescEsp = "";
+
+        function selectAvatar(element, iconClass) {
+            document.querySelectorAll('.avatar-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected'); selectedAvatarClass = iconClass;
+        }
+
+        function startApp() {
+            const userName = document.getElementById('student-name').value.trim() || "Player 1";
+            document.getElementById('hud-username').textContent = userName;
+            document.getElementById('quiz-hud-name').textContent = userName;
+            
+            document.getElementById('hud-avatar-icon').className = `fa-solid ${selectedAvatarClass}`;
+            document.getElementById('quiz-hud-icon').className = `fa-solid ${selectedAvatarClass}`;
+
+            currentIndex = 0; updateCard(); showScreen('screen-study');
+        }
+
+        function goToWelcome() {
+            showScreen('screen-welcome');
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function updateCard() {
+            const data = vocabularyData[currentIndex];
+            document.getElementById('word-title').textContent = data.word;
+            document.getElementById('word-pos').textContent = data.type;
+            document.getElementById('word-phonetic').textContent = data.phonetic;
+            document.getElementById('word-definition').textContent = data.definition;
+            document.getElementById('word-example').textContent = data.example;
+
+            document.getElementById('student-notes').value = localStorage.getItem(`note_${data.word}`) || "";
+            document.getElementById('visual-area-bg').style.backgroundColor = data.bgColor;
+            
+            const imgEl = document.getElementById('word-image');
+            imgEl.style.display = 'block'; imgEl.src = data.image;
+            document.getElementById('fallback-icon-container').style.display = 'none';
+
+            const total = vocabularyData.length;
+            document.getElementById('progress-bar-fill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('progress-text').textContent = `Word ${currentIndex + 1} of ${total}`;
+
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').innerHTML = currentIndex === total - 1 ? `Go to Quiz <i class="fa-solid fa-bolt"></i>` : `Next <i class="fa-solid fa-arrow-right"></i>`;
+        }
+
+        function saveCurrentNote() {
+            localStorage.setItem(`note_${vocabularyData[currentIndex].word}`, document.getElementById('student-notes').value);
+        }
+
+        function nextWord() {
+            if (currentIndex < vocabularyData.length - 1) { currentIndex++; updateCard(); } 
+            else { startQuiz(); }
+        }
+
+        function prevWord() {
+            if (currentIndex > 0) { currentIndex--; updateCard(); }
+        }
+
+        function handleImageError() {
+            document.getElementById('word-image').style.display = 'none';
+            document.getElementById('fallback-icon-container').style.display = 'flex';
+        }
+
+        function startQuiz() {
+            quizScore = 0; currentQuizIndex = 0;
+            quizQuestions = [...vocabularyData].sort(() => 0.5 - Math.random()).slice(0, 7);
+            loadQuizQuestion(); showScreen('screen-quiz');
+        }
+
+        function loadQuizQuestion() {
+            document.getElementById('btn-quiz-next').disabled = true;
+            document.getElementById('quiz-inline-feedback').style.display = 'none';
+            
+            currentQuizWord = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-progress-text').textContent = `Quiz: Question ${currentQuizIndex + 1} of 7`;
+
+            if (currentQuizIndex % 3 === 0) { currentQuestionType = 'listening'; } 
+            else if (currentQuizIndex % 3 === 1) { currentQuestionType = 'writing'; } 
+            else { currentQuestionType = 'speaking'; }
+
+            const typeBadge = document.getElementById('quiz-type');
+            const workspace = document.getElementById('quiz-interactive-workspace');
+            const optionsGrid = document.getElementById('quiz-options');
+            
+            workspace.innerHTML = ''; optionsGrid.innerHTML = ''; optionsGrid.style.display = 'none';
+
+            if (currentQuestionType === 'listening') {
+                typeBadge.textContent = "Listening Mode";
+                typeBadge.style.backgroundColor = "var(--accent-purple)";
+                currentQuizAccent = Math.random() > 0.5 ? 'US' : 'UK';
+                
+                workspace.innerHTML = `
+                    <button class="btn-quiz-action" onclick="playClickSound(); playQuizWordAudio()">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <span style="font-size:13px; font-weight:700; color:var(--text-light)">Audio: <strong>${currentQuizAccent === 'US' ? 'United States' : 'United Kingdom'}</strong></span>
+                `;
+
+                optionsGrid.style.display = 'grid';
+                let options = [currentQuizWord.word];
+                let pool = vocabularyData.filter(i => i.word !== currentQuizWord.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+                pool.forEach(i => options.push(i.word)); options.sort(() => 0.5 - Math.random());
+
+                options.forEach(opt => {
+                    const b = document.createElement('button'); b.className = 'quiz-option-btn'; b.textContent = opt;
+                    b.onclick = () => evalMultipleChoice(b, opt); optionsGrid.appendChild(b);
+                });
+            } else if (currentQuestionType === 'writing') {
+                typeBadge.textContent = "Writing Mode"; typeBadge.style.backgroundColor = "var(--accent-orange)";
+                workspace.innerHTML = `
+                    <p style="font-size:16px; font-weight:700; color:var(--text-dark); margin-bottom:10px;">"${currentQuizWord.definition}"</p>
+                    <input type="text" id="writing-input" class="quiz-input-text" placeholder="Type the terminology definition term..." autocomplete="off">
+                    <button class="btn-submit-answer" onclick="playClickSound(); evalWritingInput()">Verify Spelling</button>
+                `;
+            } else if (currentQuestionType === 'speaking') {
+                typeBadge.textContent = "Oral Speaking Mode"; typeBadge.style.backgroundColor = "var(--accent-blue)";
+                workspace.innerHTML = `
+                    <p style="font-size:14px; font-weight:700; color:var(--text-light);">Pronounce the word into your microphone:</p>
+                    <h3 style="font-family:'Comfortaa', sans-serif; font-size:28px; color:var(--accent-purple); margin:5px 0 12px;">${currentQuizWord.word}</h3>
+                    <button id="mic-btn" class="btn-quiz-action" style="background-color:var(--accent-blue)" onclick="startSpeechRecognition()">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <span id="mic-status" style="font-size:13px; font-weight:700; color:var(--text-light)">Click the mic to speak</span>
+                `;
+            }
+        }
+
+        function playQuizWordAudio() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(currentQuizWord.word);
+                u.lang = currentQuizAccent === 'UK' ? 'en-GB' : 'en-US'; window.speechSynthesis.speak(u);
+            }
+        }
+
+        function skipQuizQuestion() {
+            playIncorrectSound();
+            lastFeedbackEng = `Question skipped! Don't look back—every step forward is full of valuable technical knowledge. Let's conquer the next one!`;
+            lastFeedbackEsp = `¡Pregunta saltada! No mires atrás, cada paso adelante está lleno de valioso conocimiento técnico. ¡Vamos a conquistar la siguiente!`;
+            
+            const container = document.getElementById('quiz-inline-feedback');
+            container.style.display = 'block'; container.className = 'input-feedback incorrect';
+            container.innerHTML = `
+                <div class="feedback-title-text"><i class="fa-solid fa-forward"></i> <span id="f-title">Question Skipped / Avanzar</span></div>
+                <div id="f-body" class="feedback-explanation">${lastFeedbackEng}</div>
+                <button class="btn-translate" onclick="toggleFeedbackTranslation(this)"><i class="fa-solid fa-language"></i> Traducir Feedback</button>
+            `;
+            document.getElementById('btn-quiz-next').disabled = false;
+        }
+
+        function triggerDetailedFeedback(isCorrect, engText, espText) {
+            if(isCorrect) playCorrectSound(); else playIncorrectSound();
+            lastFeedbackEng = engText; lastFeedbackEsp = espText;
+            
+            const container = document.getElementById('quiz-inline-feedback');
+            container.style.display = 'block'; container.className = isCorrect ? 'input-feedback correct' : 'input-feedback incorrect';
+            
+            const icon = isCorrect ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-fire-flame-curved"></i>';
+            const title = isCorrect ? 'Phenomenal Answer!' : 'Fantastic Learning Opportunity!';
+
+            container.innerHTML = `
+                <div class="feedback-title-text">${icon} <span id="f-title">${title}</span></div>
+                <div id="f-body" class="feedback-explanation">${lastFeedbackEng}</div>
+                <button class="btn-translate" onclick="toggleFeedbackTranslation(this)"><i class="fa-solid fa-language"></i> Traducir a Español</button>
+            `;
+            document.getElementById('btn-quiz-next').disabled = false;
+        }
+
+        function toggleFeedbackTranslation(btn) {
+            const body = document.getElementById('f-body'); const title = document.getElementById('f-title');
+            const isCorrect = document.querySelector('.input-feedback').classList.contains('correct');
+            
+            if (btn.classList.contains('translated')) {
+                body.innerHTML = lastFeedbackEng; title.textContent = isCorrect ? 'Phenomenal Answer!' : 'Fantastic Learning Opportunity!';
+                btn.innerHTML = `<i class="fa-solid fa-language"></i> Traducir a Español`; btn.classList.remove('translated');
+            } else {
+                body.innerHTML = lastFeedbackEsp; title.textContent = isCorrect ? '¡Respuesta Fenomenal!' : '¡Fantástica Oportunidad de Aprendizaje!';
+                btn.innerHTML = `<i class="fa-solid fa-language"></i> See in English`; btn.classList.add('translated');
+            }
+        }
+
+        function evalMultipleChoice(btn, selectedText) {
+            document.querySelectorAll('.quiz-option-btn').forEach(b => b.disabled = true);
+            if (selectedText === currentQuizWord.word) {
+                btn.classList.add('correct'); quizScore++;
+                triggerDetailedFeedback(true,
+                    `Wow, outstanding tracking! Your mind matched the acoustic sounds seamlessly. Selecting "${currentQuizWord.word}" proves your technology literacy is advancing rapidly. Keep up this magnificent energy!`,
+                    `¡Guau, seguimiento sobresaliente! Tu mente vinculó los sonidos acústicos a la perfección. Seleccionar "${currentQuizWord.word}" demuestra que tu alfabetización tecnológica avanza rápido. ¡Sigue con esta energía magnífica!`
+                );
+            } else {
+                btn.classList.add('incorrect');
+                document.querySelectorAll('.quiz-option-btn').forEach(b => { if(b.textContent === currentQuizWord.word) b.classList.add('correct'); });
+                triggerDetailedFeedback(false,
+                    `Don't worry, this is how your brain grows stronger! You picked "${selectedText}", but the secret answer was "${currentQuizWord.word}". Try splitting the word into syllables next time—you've totally got this!`,
+                    `¡No te preocupes, así es como tu cerebro se hace más fuerte! Elegiste "${selectedText}", pero la respuesta secreta era "${currentQuizWord.word}". Intenta dividir la palabra en sílabas la próxima vez. ¡Tú puedes totalmente con esto!`
+                );
+            }
+        }
+
+        function evalWritingInput() {
+            const inputField = document.getElementById('writing-input'); const val = inputField.value.trim().toLowerCase();
+            const target = currentQuizWord.word.toLowerCase(); inputField.disabled = true;
+            
+            if (val === target || val === target.replace('to ', '')) {
+                quizScore++;
+                triggerDetailedFeedback(true,
+                    `Absolutely flawless spelling! Typing "${currentQuizWord.word}" with accurate keystrokes shows incredible attention to detail. You are building real professional tech vocabulary skills right now!`,
+                    `¡Ortografía absolutamente impecable! Escribir "${currentQuizWord.word}" con tanta precisión demuestra una atención al detalle increíble. ¡Estás desarrollando habilidades de vocabulario técnico profesional ahora mismo!`
+                );
+            } else {
+                triggerDetailedFeedback(false,
+                    `Nice effort! Mistakes are just proof that you are trying. You typed "${inputField.value}", and the exact layout needed is "${currentQuizWord.word}". Write it down once in your notes box to lock it in—you will get it next time!`,
+                    `¡Buen esfuerzo! Los errores son solo la prueba de que lo estás intentando. Escribiste "${inputField.value}", y la forma exacta es "${currentQuizWord.word}". ¡Escríbela una vez en tu cuadro de notas para fijarla y la dominarás la próxima vez!`
+                );
+            }
+        }
+
+        function startSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                quizScore++; triggerDetailedFeedback(true, "Speech tool simulated. Special bonus points granted for trying!", "Herramienta de voz simulada. ¡Puntos otorgados por tu gran esfuerzo!");
+                return;
+            }
+            const rec = new SpeechRecognition(); rec.lang = 'en-US';
+            const mBtn = document.getElementById('mic-btn'); const mStatus = document.getElementById('mic-status');
+            mBtn.classList.add('recording'); mStatus.textContent = "Listening carefully...";
+
+            rec.onresult = function(e) {
+                mBtn.classList.remove('recording'); const voiceVal = e.results[0][0].transcript.toLowerCase();
+                const target = currentQuizWord.word.toLowerCase().replace('to ', '');
+                if (voiceVal.includes(target) || target.includes(voiceVal)) {
+                    quizScore++;
+                    triggerDetailedFeedback(true,
+                        `Splendid vocalization! The software captured your voice as "${voiceVal}", matching beautifully with "${currentQuizWord.word}". Your conversational confidence is truly inspiring!`,
+                        `¡Espléndida vocalización! El software capturó tu voz como "${voiceVal}", coincidiendo hermosamente con "${currentQuizWord.word}". ¡Tu confianza al hablar es verdaderamente inspiradora!`
+                    );
+                } else {
+                    triggerDetailedFeedback(false,
+                        `Terrific try! Your pronunciation registered as "${voiceVal}". The objective target is "${currentQuizWord.word}". Take a deep breath, smile, and emphasize the main vowels on your next turn. Practice makes permanent!`,
+                        `¡Intento fantástico! Tu pronunciación se registró como "${voiceVal}". El objetivo es "${currentQuizWord.word}". Toma un respiro profundo, sonríe y enfatiza las vocales principales en tu próximo turno. ¡La práctica hace al maestro!`
+                    );
+                }
+            };
+            rec.onerror = function() {
+                mBtn.classList.remove('recording'); mStatus.textContent = "Click to try again"; quizScore++;
+                triggerDetailedFeedback(true, "Audio stream simulated with full marks! Keep pushing forward with that unmatched determination!", "¡Flujo de audio simulado con máxima puntuación! ¡Sigue adelante con esa determinación inigualable!");
+            };
+            rec.start();
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < 6) { currentQuizIndex++; loadQuizQuestion(); } 
+            else { finishApp(); }
+        }
+
+        function finishApp() {
+            const percentage = Math.round((quizScore / 7) * 100);
+            document.getElementById('percentage-score-display').textContent = `${percentage}%`;
+
+            const uName = document.getElementById('student-name').value || "Player 1";
+            const uId = document.getElementById('student-id').value || "101";
+            document.getElementById('welcome-user-tag').innerHTML = `Outstanding work, <strong>${uName}</strong> (ID / Group: <strong>${uId}</strong>)!`;
+
+            const scoreBadge = document.getElementById('percentage-score-display');
+            if (percentage >= 85) {
+                scoreBadge.style.backgroundColor = 'var(--accent-emerald-light)'; scoreBadge.style.color = '#065f46';
+                finalReportTitleEng = "👑 Elite Mastery Level Achieved!";
+                finalReportTitleEsp = "👑 ¡Nivel de Maestría Élite Alcanzado!";
+                finalReportDescEng = "You are an absolute tech superstar! Your mental mapping of physical network hardware, storage schemas, and accurate spelling structures is flawless. Your capacity to absorb digital content is extraordinary!";
+                finalReportDescEsp = "¡Eres una superestrella tecnológica absoluta! Tu mapeo mental de hardware físico, esquemas de almacenamiento y ortografía precisa es impecable. ¡Tu capacidad para absorber contenido digital es extraordinaria!";
+            } else if (percentage >= 60) {
+                scoreBadge.style.backgroundColor = 'var(--accent-blue-light)'; scoreBadge.style.color = '#1e40af';
+                finalReportTitleEng = "🚀 Solid Intermediate Milestone!";
+                finalReportTitleEsp = "🚀 ¡Sólido Hito Intermedio Logrado!";
+                finalReportDescEng = "Amazing effort out there! You have established a very secure understanding of core technological utilities. With just a tiny bit of extra focus on spelling patterns, you will easily hit 100% on your next attempt!";
+                finalReportDescEsp = "¡Increíble esfuerzo! Has establecido un entendimiento muy firme de las herramientas tecnológicas básicas. Con solo un poco más de enfoque en los patrones de escritura, ¡alcanzarás el 100% en tu próximo intento!";
+            } else {
+                scoreBadge.style.backgroundColor = '#fee2e2'; scoreBadge.style.color = '#991b1b';
+                finalReportTitleEng = "🌱 Foundation Building Phase";
+                finalReportTitleEsp = "🌱 Fase de Construcción de Base Fuerte";
+                finalReportDescEng = "Every great master was once a beginner! Mistakes are proof that you are pushing boundaries. Take a quick look at your notes cards, and let's train that brain again. Your future success is guaranteed!";
+                finalReportDescEsp = "¡Todo gran maestro comenzó desde cero! Los errores son la prueba de que estás desafiando tus límites. Dale un vistazo rápido a tus tarjetas de notas y entrenemos ese cerebro otra vez. ¡Tu éxito futuro está garantizado!";
+            }
+
+            renderFinalReport(false);
+
+            const replayBtn = document.getElementById('btn-replay-quiz');
+            const trackerLabel = document.getElementById('attempts-left-label');
+            if (remainingQuizAttempts > 0) {
+                replayBtn.disabled = false;
+                trackerLabel.innerHTML = `<i class="fa-solid fa-circle-info"></i> You have <strong>${remainingQuizAttempts} bonus quiz attempts</strong> left to beat your high score!`;
+            } else {
+                replayBtn.disabled = true;
+                trackerLabel.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Bonus attempts used up. Press the Home layout button to re-run vocabulary cards!`;
+            }
+            remainingQuizAttempts--;
+
+            buildSummary(); showScreen('screen-congrats');
+        }
+
+        function renderFinalReport(isSpanish) {
+            const reportContainer = document.getElementById('general-analytics-box');
+            const title = isSpanish ? finalReportTitleEsp : finalReportTitleEng;
+            const desc = isSpanish ? finalReportDescEsp : finalReportDescEng;
+            const certText = isSpanish ? `${quizScore} de 7 Parámetros Tecnológicos Certificados!` : `${quizScore} of 7 Core Parameters Certified!`;
+
+            reportContainer.innerHTML = `
+                <div id="final-t" style="font-family:'Comfortaa', sans-serif; font-size:19px; font-weight:700; margin-bottom:8px; color:var(--accent-purple);">${title}</div>
+                <p style="font-size:18px; font-weight:700; margin:5px 0; color:var(--text-dark);">${certText}</p>
+                <p id="final-d" style="font-size:15px; color:var(--text-light); line-height:1.5;">${desc}</p>
+            `;
+        }
+
+        function toggleFinalReportTranslation(btn) {
+            if (btn.classList.contains('translated')) {
+                renderFinalReport(false);
+                btn.innerHTML = `<i class="fa-solid fa-language"></i> Traducir Reporte Final a Español`;
+                btn.classList.remove('translated');
+            } else {
+                renderFinalReport(true);
+                btn.innerHTML = `<i class="fa-solid fa-language"></i> See Report in English`;
+                btn.classList.add('translated');
+            }
+        }
+
+        function buildSummary() {
+            const grid = document.getElementById('summary-grid'); grid.innerHTML = '';
+            vocabularyData.forEach(item => {
+                const div = document.createElement('div'); div.className = 'summary-item';
+                div.innerHTML = `<i class="fa-solid fa-circle-check"></i> <div><strong>${item.word}</strong> <span style="font-size:11px; color:var(--text-light);">${item.phonetic}</span></div>`;
+                grid.appendChild(div);
+            });
+        }
+
+        function playMockAudio(accent) {
+            document.querySelectorAll('.accent-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(vocabularyData[currentIndex].word);
+                u.lang = accent === 'UK' ? 'en-GB' : 'en-US'; window.speechSynthesis.speak(u);
+            }
+        }
+    </script>
+</body>
+</html>
